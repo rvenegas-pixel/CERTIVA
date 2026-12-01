@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certiva · Servicios potenciados por IA</title>
+<meta name="description" content="Presentación de Certiva: servicios administrativos, financieros, tributarios y directivos potenciados por IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+
+a{color:#FF4D55}a:hover{color:#FF7A80}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.deck *{box-sizing:border-box}
+.deck button{font-family:inherit}
+/* ---------- entrance motions ---------- */
+.slide{position:absolute;inset:0;animation:enter 1s cubic-bezier(.7,0,.2,1) both}
+@keyframes enter{from{clip-path:inset(0 0 0 100%);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+.rise{opacity:0;animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(46px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.fromL{opacity:0;animation:fromL 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fromL{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+.fromR{opacity:0;animation:fromR 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fromR{from{opacity:0;transform:translateX(90px) scale(.96)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .8s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.flip{opacity:0;animation:flip 1s cubic-bezier(.2,.8,.2,1) forwards;transform-origin:50% 100%}
+@keyframes flip{from{opacity:0;transform:perspective(1200px) rotateX(70deg) translateY(60px)}to{opacity:1;transform:none}}
+.mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.mask>span{display:inline-block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.line-grow{transform:scaleX(0);transform-origin:left;animation:grow 1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bar-up{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:barup 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes barup{to{transform:scaleY(1)}}
+/* ---------- loops ---------- */
+.spin{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}
+.spin-r{animation:spin 26s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,37,46,.55)}60%{box-shadow:0 0 0 22px rgba(229,37,46,0)}}
+.blink{animation:blink 2.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.flow{stroke-dasharray:10 18;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+.pulse-dot{offset-rotate:0deg;animation:travel 3.4s linear infinite}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+.grid-bg{position:absolute;inset:-80px;background-image:linear-gradient(rgba(120,160,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,230,.07) 1px,transparent 1px);background-size:80px 80px;animation:pan 22s linear infinite}
+@keyframes pan{to{transform:translate(80px,80px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(160px,-120px) scale(1.2)}}
+.particle{position:absolute;bottom:-20px;border-radius:50%;background:#8FB4FF;animation-name:riseP;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes riseP{0%{transform:translateY(0);opacity:0}10%{opacity:.8}100%{transform:translateY(-1150px);opacity:0}}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.scan{animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(520px)}}
+.marquee{display:flex;gap:28px;width:max-content;animation:marq 40s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.vid-in{animation:vidin 2.4s ease-out both}
+@keyframes vidin{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+.logo-card{transition:background .35s,transform .35s,border-color .35s}
+.logo-card:hover{background:rgba(255,255,255,.95);transform:translateY(-6px);border-color:#fff}
+.logo-img{filter:brightness(0) invert(1);opacity:.88;transition:filter .35s,opacity .35s}
+.logo-card:hover .logo-img{filter:none;opacity:1}
+.logo-card:hover .logo-img.logo-dark-hover{filter:brightness(0);opacity:.85}
+.orbit{animation:orb 40s linear infinite}
+.orbit-item{animation:orb 40s linear infinite reverse}
+@keyframes orb{to{transform:rotate(360deg)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.kenburns{animation:kb 18s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+.marquee.rev{animation-direction:reverse}
+@keyframes marq{to{transform:translateX(-50%)}}
+.count{counter-reset:n var(--n)}
+.count::after{content:counter(n)}
+.c30{animation:c30 2.4s cubic-bezier(.2,.8,.2,1) .6s forwards}
+@keyframes c30{to{--n:30}}
+.ring{background:conic-gradient(from var(--ang),#E5252E,#FF8A8F 25%,transparent 40%,transparent 60%,#E5252E 85%);animation:ang 4s linear infinite}
+@keyframes ang{to{--ang:360deg}}
+.donut{stroke-dasharray:440;stroke-dashoffset:440;animation:donut 2s cubic-bezier(.2,.8,.2,1) .9s forwards}
+@keyframes donut{to{stroke-dashoffset:120}}
+.card-h{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card-h:hover{transform:translateY(-12px);box-shadow:0 30px 60px rgba(0,0,0,.45);border-color:rgba(229,37,46,.7)}
+.navbtn{transition:background .25s,transform .25s}
+.navbtn:hover{background:#E5252E;transform:scale(1.06)}
+.dot{transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.dot:hover{background:rgba(255,255,255,.7)}
+.cta{transition:transform .3s,box-shadow .3s}
+.cta:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(229,37,46,.5);color:#fff}
+</style>
+<style>
+:root{--ground:#07122A;--ink:#FFFFFF;--accent:#E5252E;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--ground);color:var(--ink);overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ground);overflow:hidden}
+#fit{width:1920px;height:1080px;flex:none;transform-origin:center center}
+.sl[hidden]{display:none!important}
+.deck button:focus-visible,.deck a:focus-visible,#fs:focus-visible{outline:3px solid #FFFFFF;outline-offset:4px}
+#fs{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(7,18,42,.6);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .2s}
+#fs:hover{opacity:1}
+@media (prefers-reduced-motion: reduce){.deck *,.deck *::before,.deck *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="fs" type="button" aria-label="Pantalla completa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+<div id="stage"><div id="fit">
+<div class="deck" style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: radial-gradient(120% 90% at 80% 10%, #13305E 0%, #0A1A3A 45%, #060F24 100%); font-family: Inter, system-ui, sans-serif; color: #FFFFFF">
+
+  <!-- ===== persistent animated background ===== -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
+    <div class="grid-bg"></div>
+    <div class="orb" style="width: 620px; height: 620px; left: -160px; top: 520px; background: rgba(229,37,46,.22)"></div>
+    <div class="orb" style="width: 760px; height: 760px; right: -200px; top: -260px; background: rgba(46,110,230,.30); animation-duration: 20s"></div>
+    
+      <span class="particle" style="left: 56.1%; width: 4px; height: 4px; animation-duration: 11.6s; animation-delay: -4.9s"></span>
+    
+      <span class="particle" style="left: 50.6%; width: 4px; height: 4px; animation-duration: 11.1s; animation-delay: -17.6s"></span>
+    
+      <span class="particle" style="left: 41.1%; width: 4px; height: 4px; animation-duration: 14.0s; animation-delay: -15.6s"></span>
+    
+      <span class="particle" style="left: 7.7%; width: 5px; height: 5px; animation-duration: 17.0s; animation-delay: -4.7s"></span>
+    
+      <span class="particle" style="left: 15.8%; width: 5px; height: 5px; animation-duration: 17.8s; animation-delay: -9.7s"></span>
+    
+      <span class="particle" style="left: 5.0%; width: 3px; height: 3px; animation-duration: 23.1s; animation-delay: -19.4s"></span>
+    
+      <span class="particle" style="left: 44.4%; width: 2px; height: 2px; animation-duration: 23.4s; animation-delay: -3.8s"></span>
+    
+      <span class="particle" style="left: 55.0%; width: 4px; height: 4px; animation-duration: 19.4s; animation-delay: -5.6s"></span>
+    
+      <span class="particle" style="left: 98.6%; width: 3px; height: 3px; animation-duration: 16.2s; animation-delay: -4.7s"></span>
+    
+      <span class="particle" style="left: 33.0%; width: 4px; height: 4px; animation-duration: 12.2s; animation-delay: -15.5s"></span>
+    
+      <span class="particle" style="left: 35.0%; width: 3px; height: 3px; animation-duration: 11.1s; animation-delay: -18.5s"></span>
+    
+      <span class="particle" style="left: 88.4%; width: 3px; height: 3px; animation-duration: 16.6s; animation-delay: -4.7s"></span>
+    
+      <span class="particle" style="left: 40.2%; width: 4px; height: 4px; animation-duration: 20.6s; animation-delay: -13.1s"></span>
+    
+      <span class="particle" style="left: 22.4%; width: 3px; height: 3px; animation-duration: 16.3s; animation-delay: -1.8s"></span>
+    
+      <span class="particle" style="left: 41.2%; width: 2px; height: 2px; animation-duration: 19.5s; animation-delay: -12.9s"></span>
+    
+      <span class="particle" style="left: 32.5%; width: 6px; height: 6px; animation-duration: 16.1s; animation-delay: -9.9s"></span>
+    
+      <span class="particle" style="left: 83.8%; width: 4px; height: 4px; animation-duration: 16.3s; animation-delay: -8.8s"></span>
+    
+      <span class="particle" style="left: 23.7%; width: 3px; height: 3px; animation-duration: 20.4s; animation-delay: -2.6s"></span>
+    
+      <span class="particle" style="left: 76.7%; width: 3px; height: 3px; animation-duration: 22.0s; animation-delay: -19.4s"></span>
+    
+      <span class="particle" style="left: 86.0%; width: 6px; height: 6px; animation-duration: 20.5s; animation-delay: -12.8s"></span>
+    
+      <span class="particle" style="left: 2.4%; width: 4px; height: 4px; animation-duration: 14.5s; animation-delay: -7.1s"></span>
+    
+      <span class="particle" style="left: 39.4%; width: 3px; height: 3px; animation-duration: 19.6s; animation-delay: -14.7s"></span>
+    
+  </div>
+
+  <!-- ===== top bar ===== -->
+  <div style="position: absolute; top: 32px; left: 140px; right: 140px; display: flex; align-items: center; justify-content: space-between; z-index: 5">
+    <img src="assets/certiva_white.png" alt="Certiva Management &amp; Outsourcing" style="height: 104px; width: auto; display: block; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45))">
+    <div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; letter-spacing: 3px; color: #A9B8D6"><span style="color: #FFFFFF; font-weight: 700" id="num">01</span> / 15</div>
+  </div>
+
+  <!-- ================= SLIDE 1 · PORTADA ================= -->
+  <section class="sl" data-i="0">
+  <div class="slide">
+    <video class="vid-in" src="assets/cover.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,15,36,.92) 0%, rgba(6,15,36,.7) 40%, rgba(6,15,36,.15) 75%, rgba(6,15,36,.35) 100%)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(0deg, rgba(6,15,36,.9), rgba(6,15,36,0))"></div>
+    <div style="position: absolute; left: 140px; top: 185px; width: 980px; display: flex; flex-direction: column; gap: 36px">
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .5s"></div>
+      <h1 style="margin: 0; font-size: 128px; line-height: 1.02; font-weight: 800; letter-spacing: -3px">
+        <span class="mask"><span style="animation-delay: .6s">Servicios</span></span><br>
+        <span class="mask"><span style="animation-delay: .8s">potenciados</span></span>
+        <span class="mask"><span style="animation-delay: .95s; color: #FF3B44">por IA</span></span>
+      </h1>
+      <p class="rise" style="margin: 0; font-size: 36px; line-height: 1.45; color: #C9D5EA; max-width: 900px; animation-delay: 1.3s">Más eficiencia y menores costos para su empresa, en cada proceso administrativo, financiero, tributario y directivo</p>
+      <div class="rise" style="display: flex; align-items: center; gap: 18px; margin-top: 12px; font-size: 26px; animation-delay: 1.7s">
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #E5252E" class="pulse"></span>
+        <span style="font-weight: 700">CERTIVA</span><span style="color: #A9B8D6">· Management &amp; Outsourcing</span>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 2 · IA EN EL CENTRO ================= -->
+  <section class="sl" data-i="1" hidden>
+  <div class="slide">
+    <div class="fromL" aria-hidden="true" style="position: absolute; left: 100px; top: 170px; width: 800px; height: 800px">
+      <svg width="800" height="800" viewBox="0 0 800 800">
+        <circle cx="400" cy="400" r="320" fill="none" stroke="rgba(143,180,255,.22)" stroke-width="2"></circle>
+        <circle cx="400" cy="400" r="210" fill="none" stroke="rgba(229,37,46,.35)" stroke-width="2" stroke-dasharray="6 10"></circle>
+        <g class="spin-r">
+          <circle cx="400" cy="190" r="14" fill="#E5252E"></circle>
+          <circle cx="610" cy="400" r="10" fill="#FF8A8F"></circle>
+          <circle cx="190" cy="400" r="10" fill="#FF8A8F"></circle>
+        </g>
+        <circle cx="400" cy="400" r="130" fill="#E5252E" opacity=".12" class="blink"></circle>
+        <circle cx="400" cy="400" r="100" fill="#0E2550" stroke="#E5252E" stroke-width="4"></circle>
+        <text x="400" y="428" text-anchor="middle" font-family="Space Grotesk, Inter" font-weight="700" font-size="80" fill="#fff">IA</text>
+      </svg>
+      <div class="orbit" style="position: absolute; inset: 0">
+        <div class="orbit-item" style="position: absolute; left: 322px; top: 2px; width: 156px; height: 156px; border-radius: 50%; background: #E5252E; border: 2px solid #FF8A8F; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -.3px">SII</div>
+        <div class="orbit-item" style="position: absolute; left: 572px; top: 122px; width: 156px; height: 156px; border-radius: 50%; background: #13305E; border: 2px solid #8FB4FF; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -.3px">Finanzas</div>
+        <div class="orbit-item" style="position: absolute; left: 634px; top: 393px; width: 156px; height: 156px; border-radius: 50%; background: #E5252E; border: 2px solid #FF8A8F; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; font-weight: 800; color: #FFFFFF; letter-spacing: -.3px">Contabilidad</div>
+        <div class="orbit-item" style="position: absolute; left: 461px; top: 610px; width: 156px; height: 156px; border-radius: 50%; background: #13305E; border: 2px solid #8FB4FF; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -.3px">RRHH</div>
+        <div class="orbit-item" style="position: absolute; left: 183px; top: 610px; width: 156px; height: 156px; border-radius: 50%; background: #E5252E; border: 2px solid #FF8A8F; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -.3px">Gestión</div>
+        <div class="orbit-item" style="position: absolute; left: 10px; top: 393px; width: 156px; height: 156px; border-radius: 50%; background: #13305E; border: 2px solid #8FB4FF; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; font-weight: 800; color: #FFFFFF; letter-spacing: -.3px">Operaciones</div>
+        <div class="orbit-item" style="position: absolute; left: 72px; top: 122px; width: 156px; height: 156px; border-radius: 50%; background: #E5252E; border: 2px solid #FF8A8F; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; font-weight: 800; color: #FFFFFF; letter-spacing: -.3px">Comercial</div>
+      </div>
+    </div>
+    <div style="position: absolute; left: 960px; top: 280px; width: 840px; display: flex; flex-direction: column; gap: 36px">
+      <div class="pop" style="width: 84px; height: 84px; border-radius: 22px; border: 2px solid rgba(229,37,46,.7); display: flex; align-items: center; justify-content: center; animation-delay: .5s">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF3B44" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg>
+      </div>
+      <h2 style="margin: 0; font-size: 66px; line-height: 1.1; font-weight: 800; letter-spacing: -2px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .6s">La IA está en el centro</span></span><br>
+        <span class="mask"><span style="animation-delay: .8s">de todos nuestros <span style="color: #FF3B44">servicios</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: 1s"></div>
+      <p class="rise" style="margin: 0; font-size: 34px; line-height: 1.5; color: #C9D5EA; animation-delay: 1.2s">Combinamos nuestra experiencia contable, tributaria y financiera con inteligencia artificial para entregarle información oportuna y procesos automatizados.</p>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 3 · MODELO ================= -->
+  <section class="sl" data-i="2" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; top: 190px; display: flex; flex-direction: column; gap: 30px">
+      <h2 style="margin: 0; font-size: 80px; line-height: 1.08; font-weight: 800; letter-spacing: -2px">
+        <span class="mask"><span style="animation-delay: .5s">Un modelo alineado con la estrategia</span></span><br>
+        <span class="mask"><span style="animation-delay: .7s">corporativa de <span style="color: #FF3B44">cada cliente</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+    </div>
+    <div style="position: absolute; left: 140px; right: 140px; top: 465px; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px">
+      
+        <div class="flip" style="width: 392px; animation-delay: 1s">
+          <div class="card-h shine" style="height: 216px; border-radius: 22px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); padding: 30px 24px 24px; display: flex; align-items: flex-start; gap: 16px; backdrop-filter: blur(8px)">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #E5252E"></div>
+            <span style="flex-shrink: 0; width: 62px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 46px; line-height: 1; font-weight: 700; color: #FF3B44">01</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <span style="font-size: 28px; font-weight: 800; letter-spacing: -.5px">Administrativos</span>
+              <span style="font-size: 21px; line-height: 1.42; color: #C9D5EA">Procesos de eficiencia y calidad automatizados con IA</span>
+            </div>
+          </div>
+        </div>
+      
+        <div class="flip" style="width: 392px; animation-delay: 1.12s">
+          <div class="card-h shine" style="height: 216px; border-radius: 22px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); padding: 30px 24px 24px; display: flex; align-items: flex-start; gap: 16px; backdrop-filter: blur(8px)">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #E5252E"></div>
+            <span style="flex-shrink: 0; width: 62px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 46px; line-height: 1; font-weight: 700; color: #FF3B44">02</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <span style="font-size: 28px; font-weight: 800; letter-spacing: -.5px">Financieros</span>
+              <span style="font-size: 21px; line-height: 1.42; color: #C9D5EA">Control de costos y visibilidad sobre los recursos</span>
+            </div>
+          </div>
+        </div>
+      
+        <div class="flip" style="width: 392px; animation-delay: 1.24s">
+          <div class="card-h shine" style="height: 216px; border-radius: 22px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); padding: 30px 24px 24px; display: flex; align-items: flex-start; gap: 16px; backdrop-filter: blur(8px)">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #E5252E"></div>
+            <span style="flex-shrink: 0; width: 62px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 46px; line-height: 1; font-weight: 700; color: #FF3B44">03</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <span style="font-size: 28px; font-weight: 800; letter-spacing: -.5px">Operaciones</span>
+              <span style="font-size: 21px; line-height: 1.42; color: #C9D5EA">Procesos operativos coordinados y medibles con apoyo de IA</span>
+            </div>
+          </div>
+        </div>
+      
+        <div class="flip" style="width: 392px; animation-delay: 1.36s">
+          <div class="card-h shine" style="height: 216px; border-radius: 22px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); padding: 30px 24px 24px; display: flex; align-items: flex-start; gap: 16px; backdrop-filter: blur(8px)">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #E5252E"></div>
+            <span style="flex-shrink: 0; width: 62px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 46px; line-height: 1; font-weight: 700; color: #FF3B44">04</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <span style="font-size: 28px; font-weight: 800; letter-spacing: -.5px">Comercial</span>
+              <span style="font-size: 21px; line-height: 1.42; color: #C9D5EA">Información de clientes y ventas para crecer con foco y rentabilidad</span>
+            </div>
+          </div>
+        </div>
+      
+        <div class="flip" style="width: 392px; animation-delay: 1.48s">
+          <div class="card-h shine" style="height: 216px; border-radius: 22px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); padding: 30px 24px 24px; display: flex; align-items: flex-start; gap: 16px; backdrop-filter: blur(8px)">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #E5252E"></div>
+            <span style="flex-shrink: 0; width: 62px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 46px; line-height: 1; font-weight: 700; color: #FF3B44">05</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <span style="font-size: 28px; font-weight: 800; letter-spacing: -.5px">Tributarios</span>
+              <span style="font-size: 21px; line-height: 1.42; color: #C9D5EA">Cumplimiento legal y visión tributaria en un entorno cambiante</span>
+            </div>
+          </div>
+        </div>
+      
+        <div class="flip" style="width: 392px; animation-delay: 1.6s">
+          <div class="card-h shine" style="height: 216px; border-radius: 22px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); padding: 30px 24px 24px; display: flex; align-items: flex-start; gap: 16px; backdrop-filter: blur(8px)">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #E5252E"></div>
+            <span style="flex-shrink: 0; width: 62px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 46px; line-height: 1; font-weight: 700; color: #FF3B44">06</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <span style="font-size: 28px; font-weight: 800; letter-spacing: -.5px">Contabilidad</span>
+              <span style="font-size: 21px; line-height: 1.42; color: #C9D5EA">Registros al día y estados financieros confiables con apoyo de IA</span>
+            </div>
+          </div>
+        </div>
+      
+        <div class="flip" style="width: 392px; animation-delay: 1.72s">
+          <div class="card-h shine" style="height: 216px; border-radius: 22px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); padding: 30px 24px 24px; display: flex; align-items: flex-start; gap: 16px; backdrop-filter: blur(8px)">
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #E5252E"></div>
+            <span style="flex-shrink: 0; width: 62px; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 46px; line-height: 1; font-weight: 700; color: #FF3B44">07</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <span style="font-size: 28px; font-weight: 800; letter-spacing: -.5px">Directivos</span>
+              <span style="font-size: 21px; line-height: 1.42; color: #C9D5EA">Decisiones concertadas y transparentes con información crítica</span>
+            </div>
+          </div>
+        </div>
+      
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 4 · ADMINISTRATIVOS ================= -->
+  <section class="sl" data-i="3" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; top: 190px; display: flex; flex-direction: column; gap: 30px">
+      <span class="rise" style="font-size: 24px; letter-spacing: 6px; color: #FF3B44; font-weight: 700; animation-delay: .4s">01 · ADMINISTRATIVOS</span>
+      <h2 style="margin: 0; font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -2px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .55s">Procesos más rápidos</span></span><br>
+        <span class="mask"><span style="animation-delay: .75s">y con <span style="color: #FF3B44">menos errores</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+    </div>
+    <div style="position: absolute; left: 140px; top: 560px; width: 760px; display: flex; flex-direction: column; gap: 30px">
+      
+        <div class="fromL" style="display: flex; align-items: center; gap: 30px; animation-delay: 1.1s">
+          <div style="width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; background: rgba(229,37,46,.15); border: 2px solid #E5252E; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', Inter; font-size: 28px; font-weight: 700">01</div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Eficiencia</span>
+            <span style="font-size: 27px; color: #C9D5EA">IA que automatiza tareas repetitivas</span>
+          </div>
+        </div>
+      
+        <div class="fromL" style="display: flex; align-items: center; gap: 30px; animation-delay: 1.3s">
+          <div style="width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; background: rgba(229,37,46,.15); border: 2px solid #E5252E; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', Inter; font-size: 28px; font-weight: 700">02</div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Eficacia</span>
+            <span style="font-size: 27px; color: #C9D5EA">Procesos a tiempo y con calidad verificable</span>
+          </div>
+        </div>
+      
+        <div class="fromL" style="display: flex; align-items: center; gap: 30px; animation-delay: 1.5s">
+          <div style="width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; background: rgba(229,37,46,.15); border: 2px solid #E5252E; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', Inter; font-size: 28px; font-weight: 700">03</div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Costos</span>
+            <span style="font-size: 27px; color: #C9D5EA">Menor costo administrativo por transacción</span>
+          </div>
+        </div>
+      
+    </div>
+    <!-- pipeline visual -->
+    <div class="fromR" aria-hidden="true" style="position: absolute; right: 120px; top: 300px; width: 860px; height: 660px; animation-delay: .6s">
+      <svg width="860" height="660" viewBox="0 0 860 660">
+        <path id="pipe" d="M60 330 C 220 330, 240 140, 430 140 S 640 330, 800 330" fill="none" stroke="rgba(143,180,255,.25)" stroke-width="40" stroke-linecap="round"></path>
+        <path d="M60 330 C 220 330, 240 140, 430 140 S 640 330, 800 330" fill="none" stroke="#8FB4FF" stroke-width="3" class="flow"></path>
+        <path d="M60 330 C 220 330, 240 520, 430 520 S 640 330, 800 330" fill="none" stroke="rgba(229,37,46,.25)" stroke-width="40" stroke-linecap="round"></path>
+        <path d="M60 330 C 220 330, 240 520, 430 520 S 640 330, 800 330" fill="none" stroke="#E5252E" stroke-width="3" class="flow"></path>
+        <circle cx="60" cy="330" r="56" fill="#0E2550" stroke="#8FB4FF" stroke-width="3"></circle>
+        <path d="M44 304h24l10 10v34H44z" fill="none" stroke="#fff" stroke-width="3"></path>
+        <circle cx="430" cy="330" r="96" fill="#0E2550" stroke="#E5252E" stroke-width="4" class="blink"></circle>
+        <circle cx="430" cy="330" r="96" fill="none" stroke="#E5252E" stroke-width="4"></circle>
+        <text x="430" y="352" text-anchor="middle" font-family="Space Grotesk, Inter" font-weight="700" font-size="62" fill="#fff">IA</text>
+        <circle cx="800" cy="330" r="56" fill="#0E2550" stroke="#8FB4FF" stroke-width="3"></circle>
+        <path d="M778 332l14 14 28-30" fill="none" stroke="#5CD69A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <text x="60" y="430" text-anchor="middle" font-family="Inter" font-size="22" fill="#A9B8D6">Documentos</text>
+        <text x="800" y="430" text-anchor="middle" font-family="Inter" font-size="22" fill="#A9B8D6">Procesado</text>
+      </svg>
+      <span class="pulse-dot" style="position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 6px; background: #FFFFFF; offset-path: path('M60 330 C 220 330, 240 140, 430 140 S 640 330, 800 330')"></span>
+      <span class="pulse-dot" style="position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 6px; background: #FF8A8F; animation-delay: -1.1s; offset-path: path('M60 330 C 220 330, 240 520, 430 520 S 640 330, 800 330')"></span>
+      <span class="pulse-dot" style="position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 6px; background: #8FB4FF; animation-delay: -2.2s; offset-path: path('M60 330 C 220 330, 240 140, 430 140 S 640 330, 800 330')"></span>
+      <span class="pulse-dot" style="position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 6px; background: #FFFFFF; animation-delay: -2.8s; offset-path: path('M60 330 C 220 330, 240 520, 430 520 S 640 330, 800 330')"></span>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 5 · FINANCIEROS ================= -->
+  <section class="sl" data-i="4" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; top: 190px; display: flex; flex-direction: column; gap: 30px">
+      <span class="rise" style="font-size: 24px; letter-spacing: 6px; color: #FF3B44; font-weight: 700; animation-delay: .4s">02 · FINANCIEROS</span>
+      <h2 style="margin: 0; font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -2px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .55s">Control oportuno</span></span><br>
+        <span class="mask"><span style="animation-delay: .75s"><span style="color: #FF3B44">(proactividad)</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+    </div>
+    <div style="position: absolute; left: 140px; top: 560px; width: 760px; display: flex; flex-direction: column; gap: 34px">
+      
+        <div class="fromL" style="display: flex; gap: 28px; animation-delay: 1.1s">
+          <div style="width: 8px; flex-shrink: 0; border-radius: 4px; background: #E5252E"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Visibilidad</span>
+            <span style="font-size: 27px; line-height: 1.4; color: #C9D5EA">Seguimiento continuo de procesos clave</span>
+          </div>
+        </div>
+      
+        <div class="fromL" style="display: flex; gap: 28px; animation-delay: 1.3s">
+          <div style="width: 8px; flex-shrink: 0; border-radius: 4px; background: #E5252E"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Anomalías</span>
+            <span style="font-size: 27px; line-height: 1.4; color: #C9D5EA">Detección automática de desvíos y alertas antes del cierre</span>
+          </div>
+        </div>
+      
+        <div class="fromL" style="display: flex; gap: 28px; animation-delay: 1.5s">
+          <div style="width: 8px; flex-shrink: 0; border-radius: 4px; background: #E5252E"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Cierre mensual</span>
+            <span style="font-size: 27px; line-height: 1.4; color: #C9D5EA">Informes listos para directorio con menos trabajo manual</span>
+          </div>
+        </div>
+      
+    </div>
+    <div class="fromR" style="position: absolute; right: 140px; top: 260px; width: 840px; height: 680px; border-radius: 28px; background: rgba(19,48,94,.5); border: 1px solid rgba(143,180,255,.2); padding: 44px; animation-delay: .5s">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 26px; font-weight: 700">Índice de costo operativo (base 100)</span>
+        <span style="font-size: 16px; letter-spacing: 3px; padding: 8px 14px; border-radius: 8px; background: rgba(229,37,46,.18); color: #FF8A8F; font-weight: 700">ILUSTRATIVO</span>
+      </div>
+      <svg width="752" height="540" viewBox="0 0 752 540" role="img" aria-label="Gráfico ilustrativo: el índice de costo operativo baja de T1 a T6">
+        <g stroke="rgba(143,180,255,.15)" stroke-width="1">
+          <line x1="60" y1="60" x2="740" y2="60"></line><line x1="60" y1="150" x2="740" y2="150"></line><line x1="60" y1="240" x2="740" y2="240"></line><line x1="60" y1="330" x2="740" y2="330"></line><line x1="60" y1="420" x2="740" y2="420"></line>
+        </g>
+        <line x1="60" y1="480" x2="740" y2="480" stroke="rgba(143,180,255,.4)" stroke-width="2"></line>
+        <g font-family="Inter" font-size="18" fill="#A9B8D6" text-anchor="end">
+          <text x="44" y="66">100</text><text x="44" y="156">80</text><text x="44" y="246">60</text><text x="44" y="336">40</text><text x="44" y="426">20</text><text x="44" y="486">0</text>
+        </g>
+        <rect class="bar-up" x="90" y="60" width="70" height="420" rx="8" fill="#2E6EE6" style="animation-delay: .9s"></rect>
+        <rect class="bar-up" x="200" y="96" width="70" height="384" rx="8" fill="#2E6EE6" style="animation-delay: 1.05s"></rect>
+        <rect class="bar-up" x="310" y="132" width="70" height="348" rx="8" fill="#2E6EE6" style="animation-delay: 1.2s"></rect>
+        <rect class="bar-up" x="420" y="172" width="70" height="308" rx="8" fill="#2E6EE6" style="animation-delay: 1.35s"></rect>
+        <rect class="bar-up" x="530" y="204" width="70" height="276" rx="8" fill="#2E6EE6" style="animation-delay: 1.5s"></rect>
+        <rect class="bar-up" x="640" y="236" width="70" height="244" rx="8" fill="#E5252E" style="animation-delay: 1.65s"></rect>
+        <path class="draw" d="M125 60 L235 96 L345 132 L455 172 L565 204 L675 236" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.8s"></path>
+        <circle cx="675" cy="236" r="12" fill="#FFFFFF" class="pop" style="animation-delay: 3.4s"></circle>
+        <g font-family="Inter" font-size="20" fill="#C9D5EA" text-anchor="middle">
+          <text x="125" y="516">T1</text><text x="235" y="516">T2</text><text x="345" y="516">T3</text><text x="455" y="516">T4</text><text x="565" y="516">T5</text><text x="675" y="516">T6</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 8 · TRIBUTARIOS ================= -->
+  <section class="sl" data-i="7" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; top: 190px; display: flex; flex-direction: column; gap: 30px">
+      <span class="rise" style="font-size: 24px; letter-spacing: 6px; color: #FF3B44; font-weight: 700; animation-delay: .4s">05 · TRIBUTARIOS</span>
+      <h2 style="margin: 0; font-size: 70px; line-height: 1.1; font-weight: 800; letter-spacing: -2px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .55s">Cumplimiento tributario</span></span><br>
+        <span class="mask"><span style="animation-delay: .75s"><span style="color: #FF3B44">anticipado</span>, no reactivo</span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+    </div>
+    <div style="position: absolute; left: 140px; top: 560px; width: 820px; display: flex; flex-direction: column; gap: 34px">
+      <div class="fromL" style="display: flex; align-items: center; gap: 30px; animation-delay: 1.1s">
+        <div style="width: 84px; height: 84px; flex-shrink: 0; border-radius: 22px; background: rgba(229,37,46,.15); display: flex; align-items: center; justify-content: center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FF3B44" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5M8 11h6M11 8v6"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 38px; font-weight: 800">Monitoreo normativo</span><span style="font-size: 27px; color: #C9D5EA">IA que sigue los cambios legales</span></div>
+      </div>
+      <div class="fromL" style="display: flex; align-items: center; gap: 30px; animation-delay: 1.3s">
+        <div style="width: 84px; height: 84px; flex-shrink: 0; border-radius: 22px; background: rgba(229,37,46,.15); display: flex; align-items: center; justify-content: center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FF3B44" stroke-width="1.7" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 38px; font-weight: 800">Revisión continua</span><span style="font-size: 27px; color: #C9D5EA">Controles automáticos antes de presentar</span></div>
+      </div>
+      <div class="fromL" style="display: flex; align-items: center; gap: 30px; animation-delay: 1.5s">
+        <div style="width: 84px; height: 84px; flex-shrink: 0; border-radius: 22px; background: rgba(229,37,46,.15); display: flex; align-items: center; justify-content: center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FF3B44" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11l2 2 3-4"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 38px; font-weight: 800">Asesoría experta</span><span style="font-size: 27px; color: #C9D5EA">Nuestro equipo valida cada recomendación</span></div>
+      </div>
+    </div>
+    <!-- video -->
+    <div class="fromR" style="position: absolute; right: 0; top: 0; width: 612px; height: 1080px; overflow: hidden; animation-delay: .3s">
+      <video src="assets/tax.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true" style="width: 612px; height: 1080px; object-fit: cover; display: block"></video>
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,18,42,.75) 0%, rgba(7,18,42,0) 28%), linear-gradient(0deg, rgba(7,18,42,.55) 0%, rgba(7,18,42,0) 22%)"></div>
+      <div class="line-grow" aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #E5252E; transform-origin: top; animation-name: growY; animation-delay: .9s"></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 10 · DIRECTIVOS ================= -->
+  <section class="sl" data-i="9" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; top: 190px; display: flex; flex-direction: column; gap: 30px">
+      <span class="rise" style="font-size: 24px; letter-spacing: 6px; color: #FF3B44; font-weight: 700; animation-delay: .4s">07 · DIRECTIVOS</span>
+      <h2 style="margin: 0; font-size: 70px; line-height: 1.1; font-weight: 800; letter-spacing: -2px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .55s">Información crítica</span></span><br>
+        <span class="mask"><span style="animation-delay: .75s">para decidir <span style="color: #FF3B44">con claridad</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+    </div>
+    <div style="position: absolute; left: 140px; top: 560px; width: 780px; display: flex; flex-direction: column; gap: 34px">
+      
+        <div class="fromL" style="display: flex; gap: 28px; animation-delay: 1.1s">
+          <div style="width: 8px; flex-shrink: 0; border-radius: 4px; background: #E5252E"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Visibilidad</span>
+            <span style="font-size: 27px; line-height: 1.4; color: #C9D5EA">Tableros con indicadores clave</span>
+          </div>
+        </div>
+      
+        <div class="fromL" style="display: flex; gap: 28px; animation-delay: 1.3s">
+          <div style="width: 8px; flex-shrink: 0; border-radius: 4px; background: #E5252E"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Alineación</span>
+            <span style="font-size: 27px; line-height: 1.4; color: #C9D5EA">Estrategia y operación conectadas, con transparencia para los socios</span>
+          </div>
+        </div>
+      
+        <div class="fromL" style="display: flex; gap: 28px; animation-delay: 1.5s">
+          <div style="width: 8px; flex-shrink: 0; border-radius: 4px; background: #E5252E"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 38px; font-weight: 800">Respuesta</span>
+            <span style="font-size: 27px; line-height: 1.4; color: #C9D5EA">Escenarios generados con IA para evaluar decisiones</span>
+          </div>
+        </div>
+      
+    </div>
+    <!-- dashboard mock -->
+    <div class="fromR" aria-hidden="true" style="position: absolute; right: 140px; top: 230px; width: 820px; height: 720px; border-radius: 28px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); padding: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 300px 1fr; gap: 24px; animation-delay: .5s">
+      <span style="position: absolute; top: -18px; right: 30px; font-size: 16px; letter-spacing: 3px; padding: 8px 14px; border-radius: 8px; background: #E5252E; color: #fff; font-weight: 700">ILUSTRATIVO</span>
+      <div class="pop" style="border-radius: 20px; background: rgba(6,15,36,.55); display: flex; align-items: center; justify-content: center; animation-delay: .8s">
+        <svg width="220" height="220" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="70" fill="none" stroke="rgba(143,180,255,.18)" stroke-width="18"></circle>
+          <circle class="donut" cx="90" cy="90" r="70" fill="none" stroke="#E5252E" stroke-width="18" stroke-linecap="round" transform="rotate(-90 90 90)"></circle>
+          <circle cx="90" cy="90" r="40" fill="none" stroke="#8FB4FF" stroke-width="3" stroke-dasharray="4 8" class="spin"></circle>
+        </svg>
+      </div>
+      <div class="pop" style="border-radius: 20px; background: rgba(6,15,36,.55); padding: 30px; display: flex; align-items: flex-end; gap: 16px; animation-delay: 1s">
+        <span class="bar-up" style="flex: 1; height: 40%; border-radius: 8px; background: #2E6EE6; animation-delay: 1.2s"></span>
+        <span class="bar-up" style="flex: 1; height: 65%; border-radius: 8px; background: #2E6EE6; animation-delay: 1.3s"></span>
+        <span class="bar-up" style="flex: 1; height: 52%; border-radius: 8px; background: #2E6EE6; animation-delay: 1.4s"></span>
+        <span class="bar-up" style="flex: 1; height: 80%; border-radius: 8px; background: #2E6EE6; animation-delay: 1.5s"></span>
+        <span class="bar-up" style="flex: 1; height: 95%; border-radius: 8px; background: #E5252E; animation-delay: 1.6s"></span>
+      </div>
+      <div class="pop" style="grid-column: span 2; border-radius: 20px; background: rgba(6,15,36,.55); padding: 26px; animation-delay: 1.2s">
+        <svg width="100%" height="100%" viewBox="0 0 700 300" preserveAspectRatio="none">
+          <path d="M0 240 C 80 230, 120 160, 200 170 S 320 220, 380 150 S 520 60, 580 90 S 660 40, 700 30 L700 300 L0 300 Z" fill="rgba(46,110,230,.25)" class="rise" style="animation-delay: 2.2s"></path>
+          <path class="draw" d="M0 240 C 80 230, 120 160, 200 170 S 320 220, 380 150 S 520 60, 580 90 S 660 40, 700 30" fill="none" stroke="#8FB4FF" stroke-width="5" style="animation-delay: 1.4s"></path>
+          <path class="draw" d="M0 270 C 100 260, 160 240, 260 230 S 420 200, 500 180 S 640 150, 700 140" fill="none" stroke="#E5252E" stroke-width="4" stroke-dasharray="1400" style="animation-delay: 1.8s"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 9 · CONTABILIDAD ================= -->
+  <section class="sl" data-i="8" hidden>
+  <div class="slide">
+    <div class="fromR" style="position: absolute; right: 0; top: 0; width: 900px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #183A73 0%, #0E2350 55%, #0A1838 100%); animation-delay: .3s">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(143,180,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(143,180,255,.08) 1px, transparent 1px); background-size: 60px 60px"></div>
+      <div class="float" aria-hidden="true" style="position: absolute; left: 230px; top: 200px; width: 580px">
+        <div class="shine" style="border-radius: 26px; background: #F4F7FC; box-shadow: 0 40px 90px rgba(0,0,0,.5); padding: 44px 46px; display: flex; flex-direction: column; overflow: hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 3px solid #0A1A3A">
+            <span style="font-family: 'Space Grotesk', Inter; font-size: 34px; font-weight: 700; color: #0A1A3A">Libro mayor</span>
+            <span style="font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #E5252E">CIERRE</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid #E1E7F1">
+            <span style="width: 200px; font-size: 22px; font-weight: 600; color: #22355C">Ventas</span>
+            <span style="flex: 1; height: 14px; border-radius: 7px; background: #EEF2F8; overflow: hidden"><span class="line-grow" style="display: block; height: 100%; width: 78%; border-radius: 7px; background: #2E6EE6; animation-delay: 1.0s"></span></span>
+            <span class="pop" style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #1FA971; display: flex; align-items: center; justify-content: center; animation-delay: 1.60s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid #E1E7F1">
+            <span style="width: 200px; font-size: 22px; font-weight: 600; color: #22355C">Compras</span>
+            <span style="flex: 1; height: 14px; border-radius: 7px; background: #EEF2F8; overflow: hidden"><span class="line-grow" style="display: block; height: 100%; width: 62%; border-radius: 7px; background: #2E6EE6; animation-delay: 1.2s"></span></span>
+            <span class="pop" style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #1FA971; display: flex; align-items: center; justify-content: center; animation-delay: 1.85s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid #E1E7F1">
+            <span style="width: 200px; font-size: 22px; font-weight: 600; color: #22355C">Remuneraciones</span>
+            <span style="flex: 1; height: 14px; border-radius: 7px; background: #EEF2F8; overflow: hidden"><span class="line-grow" style="display: block; height: 100%; width: 54%; border-radius: 7px; background: #2E6EE6; animation-delay: 1.4s"></span></span>
+            <span class="pop" style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #1FA971; display: flex; align-items: center; justify-content: center; animation-delay: 2.10s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid #E1E7F1">
+            <span style="width: 200px; font-size: 22px; font-weight: 600; color: #22355C">Bancos</span>
+            <span style="flex: 1; height: 14px; border-radius: 7px; background: #EEF2F8; overflow: hidden"><span class="line-grow" style="display: block; height: 100%; width: 70%; border-radius: 7px; background: #2E6EE6; animation-delay: 1.6s"></span></span>
+            <span class="pop" style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #1FA971; display: flex; align-items: center; justify-content: center; animation-delay: 2.35s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid #E1E7F1">
+            <span style="width: 200px; font-size: 22px; font-weight: 600; color: #22355C">IVA</span>
+            <span style="flex: 1; height: 14px; border-radius: 7px; background: #EEF2F8; overflow: hidden"><span class="line-grow" style="display: block; height: 100%; width: 40%; border-radius: 7px; background: #2E6EE6; animation-delay: 1.8s"></span></span>
+            <span class="pop" style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #1FA971; display: flex; align-items: center; justify-content: center; animation-delay: 2.60s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid #E1E7F1">
+            <span style="width: 200px; font-size: 22px; font-weight: 600; color: #22355C">Gastos generales</span>
+            <span style="flex: 1; height: 14px; border-radius: 7px; background: #EEF2F8; overflow: hidden"><span class="line-grow" style="display: block; height: 100%; width: 48%; border-radius: 7px; background: #2E6EE6; animation-delay: 2.0s"></span></span>
+            <span class="pop" style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #1FA971; display: flex; align-items: center; justify-content: center; animation-delay: 2.85s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+          </div>
+          <div class="pop" style="margin-top: 22px; align-self: flex-end; display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 30px; background: #1FA971; color: #fff; font-size: 22px; font-weight: 700; animation-delay: 3.3s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg> Cuadrado</div>
+          <div class="scan" style="position: absolute; left: 0; right: 0; top: 100px; height: 4px; background: #E5252E; box-shadow: 0 0 30px 8px rgba(229,37,46,.45)"></div>
+        </div>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #07122A 0%, rgba(7,18,42,.5) 14%, rgba(7,18,42,0) 34%); pointer-events: none"></div>
+      <span style="position: absolute; right: 60px; bottom: 150px; font-size: 16px; letter-spacing: 3px; padding: 8px 14px; border-radius: 8px; background: rgba(229,37,46,.2); color: #FF8A8F; font-weight: 700">ILUSTRATIVO</span>
+    </div>
+    <div style="position: absolute; left: 140px; top: 190px; width: 860px; display: flex; flex-direction: column; gap: 28px">
+      <span class="rise" style="font-size: 24px; letter-spacing: 6px; color: #FF3B44; font-weight: 700; animation-delay: .4s">06 · CONTABILIDAD</span>
+      <h2 style="margin: 0; font-size: 72px; line-height: 1.08; font-weight: 800; letter-spacing: -2px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .55s">Contabilidad al día,</span></span><br>
+        <span class="mask"><span style="animation-delay: .75s"><span style="color: #FF3B44">sin sorpresas</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+      <div style="display: flex; flex-direction: column; gap: 26px">
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.10s">
+          <span style="font-size: 32px; font-weight: 700">Registro automatizado</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Facturas, boletas y movimientos bancarios clasificados con IA</span>
+        </div>
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.25s">
+          <span style="font-size: 32px; font-weight: 700">Conciliaciones continuas</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Cuentas cuadradas durante el mes, no solo al cierre</span>
+        </div>
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.40s">
+          <span style="font-size: 32px; font-weight: 700">Estados financieros a tiempo</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Balance y resultados listos para decidir</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 7 · COMERCIAL ================= -->
+  <section class="sl" data-i="6" hidden>
+  <div class="slide">
+    <div class="fromR" style="position: absolute; right: 0; top: 0; width: 900px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #183A73 0%, #0E2350 55%, #0A1838 100%); animation-delay: .3s">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(143,180,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(143,180,255,.08) 1px, transparent 1px); background-size: 60px 60px"></div>
+      <div aria-hidden="true" style="position: absolute; left: 230px; top: 170px; width: 580px; display: flex; flex-direction: column; gap: 18px">
+        <span class="rise" style="font-size: 24px; font-weight: 700; color: #C9D5EA; animation-delay: .7s">Embudo comercial</span>
+        <div class="fromR" style="align-self: center; width: 100%; height: 92px; border-radius: 16px; background: #2E6EE6; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.3); animation-delay: 0.90s">Prospectos</div>
+        <div class="fromR" style="align-self: center; width: 78%; height: 92px; border-radius: 16px; background: #2E6EE6; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.3); animation-delay: 1.15s">Propuestas</div>
+        <div class="fromR" style="align-self: center; width: 56%; height: 92px; border-radius: 16px; background: #2E6EE6; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.3); animation-delay: 1.40s">Negociación</div>
+        <div class="fromR" style="align-self: center; width: 36%; height: 92px; border-radius: 16px; background: #E5252E; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.3); animation-delay: 1.65s">Clientes</div>
+      </div>
+      <div class="rise" aria-hidden="true" style="position: absolute; left: 230px; top: 700px; width: 580px; height: 200px; border-radius: 22px; background: rgba(6,15,36,.55); border: 1px solid rgba(143,180,255,.2); padding: 22px 26px; animation-delay: 1.9s">
+        <svg width="528" height="156" viewBox="0 0 528 156">
+          <path d="M0 140 C 70 132, 110 110, 170 112 S 270 80, 330 70 S 440 30, 528 14 L528 156 L0 156 Z" fill="rgba(46,110,230,.25)"></path>
+          <path class="draw" d="M0 140 C 70 132, 110 110, 170 112 S 270 80, 330 70 S 440 30, 528 14" fill="none" stroke="#8FB4FF" stroke-width="5" stroke-linecap="round" style="animation-delay: 2.2s"></path>
+          <circle cx="516" cy="17" r="9" fill="#E5252E" class="pop" style="animation-delay: 3.6s"></circle>
+        </svg>
+      </div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #07122A 0%, rgba(7,18,42,.5) 14%, rgba(7,18,42,0) 34%); pointer-events: none"></div>
+      <span style="position: absolute; right: 60px; bottom: 150px; font-size: 16px; letter-spacing: 3px; padding: 8px 14px; border-radius: 8px; background: rgba(229,37,46,.2); color: #FF8A8F; font-weight: 700">ILUSTRATIVO</span>
+    </div>
+    <div style="position: absolute; left: 140px; top: 190px; width: 860px; display: flex; flex-direction: column; gap: 28px">
+      <span class="rise" style="font-size: 24px; letter-spacing: 6px; color: #FF3B44; font-weight: 700; animation-delay: .4s">04 · COMERCIAL</span>
+      <h2 style="margin: 0; font-size: 72px; line-height: 1.08; font-weight: 800; letter-spacing: -2px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .55s">Decisiones comerciales</span></span><br>
+        <span class="mask"><span style="animation-delay: .75s"><span style="color: #FF3B44">con datos reales</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+      <div style="display: flex; flex-direction: column; gap: 26px">
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.10s">
+          <span style="font-size: 32px; font-weight: 700">Ventas y márgenes</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Rentabilidad por cliente, producto y vendedor</span>
+        </div>
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.25s">
+          <span style="font-size: 32px; font-weight: 700">Cuentas por cobrar</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Seguimiento de pagos y alertas de mora</span>
+        </div>
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.40s">
+          <span style="font-size: 32px; font-weight: 700">Proyecciones</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Escenarios de ventas generados con IA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 6 · OPERACIONES ================= -->
+  <section class="sl" data-i="5" hidden>
+  <div class="slide">
+    <div class="fromR" style="position: absolute; right: 0; top: 0; width: 900px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #183A73 0%, #0E2350 55%, #0A1838 100%); animation-delay: .3s">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(143,180,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(143,180,255,.08) 1px, transparent 1px); background-size: 60px 60px"></div>
+      <svg aria-hidden="true" width="900" height="1080" viewBox="0 0 900 1080" style="position: absolute; inset: 0">
+        <path d="M339 290 V360 M339 490 V560 M339 690 V760" stroke="rgba(143,180,255,.3)" stroke-width="4"></path>
+        <path class="flow" d="M339 290 V360 M339 490 V560 M339 690 V760" stroke="#8FB4FF" stroke-width="4"></path>
+        <g class="spin" style="animation-duration: 14s"><circle cx="810" cy="100" r="56" fill="none" stroke="rgba(229,37,46,.6)" stroke-width="14" stroke-dasharray="22 14"></circle></g>
+        <g class="spin-r"><circle cx="850" cy="190" r="32" fill="none" stroke="rgba(143,180,255,.5)" stroke-width="10" stroke-dasharray="14 10"></circle></g>
+      </svg>
+      <div class="pop" aria-hidden="true" style="position: absolute; left: 300px; top: 160px; width: 440px; height: 130px; border-radius: 24px; background: rgba(6,15,36,.6); border: 1px solid rgba(143,180,255,.25); display: flex; align-items: center; gap: 26px; padding: 0 30px; box-shadow: 0 20px 50px rgba(0,0,0,.35); animation-delay: 0.90s">
+        <div style="width: 78px; height: 78px; flex-shrink: 0; border-radius: 20px; background: #13305E; border: 2px solid #8FB4FF; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h4"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; letter-spacing: 3px; color: #FF8A8F; font-weight: 700">PASO 01</span><span style="font-size: 32px; font-weight: 800; color: #fff">Solicitud</span></div>
+      </div>
+      <div class="pop" aria-hidden="true" style="position: absolute; left: 300px; top: 360px; width: 440px; height: 130px; border-radius: 24px; background: rgba(6,15,36,.6); border: 1px solid rgba(143,180,255,.25); display: flex; align-items: center; gap: 26px; padding: 0 30px; box-shadow: 0 20px 50px rgba(0,0,0,.35); animation-delay: 1.25s">
+        <div style="width: 78px; height: 78px; flex-shrink: 0; border-radius: 20px; background: #13305E; border: 2px solid #8FB4FF; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; letter-spacing: 3px; color: #FF8A8F; font-weight: 700">PASO 02</span><span style="font-size: 32px; font-weight: 800; color: #fff">Aprobación</span></div>
+      </div>
+      <div class="pop" aria-hidden="true" style="position: absolute; left: 300px; top: 560px; width: 440px; height: 130px; border-radius: 24px; background: rgba(6,15,36,.6); border: 1px solid rgba(143,180,255,.25); display: flex; align-items: center; gap: 26px; padding: 0 30px; box-shadow: 0 20px 50px rgba(0,0,0,.35); animation-delay: 1.60s">
+        <div style="width: 78px; height: 78px; flex-shrink: 0; border-radius: 20px; background: #13305E; border: 2px solid #8FB4FF; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; letter-spacing: 3px; color: #FF8A8F; font-weight: 700">PASO 03</span><span style="font-size: 32px; font-weight: 800; color: #fff">Ejecución</span></div>
+      </div>
+      <div class="pop" aria-hidden="true" style="position: absolute; left: 300px; top: 760px; width: 440px; height: 130px; border-radius: 24px; background: rgba(6,15,36,.6); border: 1px solid rgba(143,180,255,.25); display: flex; align-items: center; gap: 26px; padding: 0 30px; box-shadow: 0 20px 50px rgba(0,0,0,.35); animation-delay: 1.95s">
+        <div style="width: 78px; height: 78px; flex-shrink: 0; border-radius: 20px; background: #E5252E; border: 2px solid #8FB4FF; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; letter-spacing: 3px; color: #FF8A8F; font-weight: 700">PASO 04</span><span style="font-size: 32px; font-weight: 800; color: #fff">Control</span></div>
+      </div>
+      <span class="pulse-dot" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #FF3B44; box-shadow: 0 0 16px 4px rgba(229,37,46,.6); offset-path: path('M339 225 V825'); animation-duration: 4s"></span>
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #07122A 0%, rgba(7,18,42,.5) 14%, rgba(7,18,42,0) 34%); pointer-events: none"></div>
+      <span style="position: absolute; right: 60px; bottom: 150px; font-size: 16px; letter-spacing: 3px; padding: 8px 14px; border-radius: 8px; background: rgba(229,37,46,.2); color: #FF8A8F; font-weight: 700">ILUSTRATIVO</span>
+    </div>
+    <div style="position: absolute; left: 140px; top: 190px; width: 860px; display: flex; flex-direction: column; gap: 28px">
+      <span class="rise" style="font-size: 24px; letter-spacing: 6px; color: #FF3B44; font-weight: 700; animation-delay: .4s">03 · OPERACIONES</span>
+      <h2 style="margin: 0; font-size: 72px; line-height: 1.08; font-weight: 800; letter-spacing: -2px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .55s">Operaciones ordenadas</span></span><br>
+        <span class="mask"><span style="animation-delay: .75s"><span style="color: #FF3B44">y medibles</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+      <div style="display: flex; flex-direction: column; gap: 26px">
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.10s">
+          <span style="font-size: 32px; font-weight: 700">Procesos documentados</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Flujos claros, con responsables y plazos definidos</span>
+        </div>
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.25s">
+          <span style="font-size: 32px; font-weight: 700">Indicadores de gestión</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Seguimiento de tiempos, costos y cumplimiento</span>
+        </div>
+        <div class="rise" style="display: flex; flex-direction: column; gap: 6px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.40s">
+          <span style="font-size: 32px; font-weight: 700">Automatización</span>
+          <span style="font-size: 24px; line-height: 1.4; color: #C9D5EA">Tareas repetitivas resueltas con IA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 11 · LO QUE GANA ================= -->
+  <section class="sl" data-i="10" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; right: 140px; top: 200px; display: flex; flex-direction: column; align-items: center; gap: 30px; text-align: center">
+      <h2 style="margin: 0; font-size: 96px; font-weight: 800; letter-spacing: -2px">
+        <span class="mask"><span style="animation-delay: .5s">Lo que gana <span style="color: #FF3B44">su empresa</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .8s; transform-origin: center"></div>
+    </div>
+    <div style="position: absolute; left: 140px; right: 140px; top: 470px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+      <div class="flip card-h" style="height: 420px; border-radius: 28px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; animation-delay: .9s">
+        <span style="font-family: 'Space Grotesk', Inter; font-size: 150px; font-weight: 700; line-height: 1; color: #FF3B44">[X%]</span>
+        <span style="font-size: 38px; font-weight: 700">Más eficiencia</span>
+      </div>
+      <div class="flip card-h" style="height: 420px; border-radius: 28px; background: rgba(19,48,94,.55); border: 1px solid rgba(143,180,255,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; animation-delay: 1.1s">
+        <span style="font-family: 'Space Grotesk', Inter; font-size: 150px; font-weight: 700; line-height: 1; color: #FF3B44">[X%]</span>
+        <span style="font-size: 38px; font-weight: 700">Menos costos</span>
+      </div>
+      <div class="flip card-h" style="height: 420px; border-radius: 28px; background: #E5252E; border: 1px solid #E5252E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; animation-delay: 1.3s">
+        <span style="font-family: 'Space Grotesk', Inter; font-size: 150px; font-weight: 700; line-height: 1; display: flex"><span class="count c30"></span>+</span>
+        <span style="font-size: 34px; font-weight: 700; text-align: center; line-height: 1.3">Clientes que confían<br>en nosotros</span>
+        <span style="font-size: 20px; opacity: .85">[confirmar cifra]</span>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 12 · IMPLEMENTACIÓN ================= -->
+  <section class="sl" data-i="11" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; top: 190px; display: flex; flex-direction: column; gap: 30px">
+      <h2 style="margin: 0; font-size: 84px; line-height: 1.08; font-weight: 800; letter-spacing: -2px">
+        <span class="mask"><span style="animation-delay: .5s">Implementación por etapas,</span></span><br>
+        <span class="mask"><span style="animation-delay: .7s">sin interrumpir <span style="color: #FF3B44">su operación</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+    </div>
+    <div style="position: absolute; left: 140px; right: 140px; top: 560px; height: 380px">
+      <div style="position: absolute; left: 240px; right: 240px; top: 190px; height: 4px; background: rgba(143,180,255,.2)"></div>
+      <div class="line-grow" style="position: absolute; left: 240px; right: 240px; top: 190px; height: 4px; background: #E5252E; animation-delay: 1.2s; animation-duration: 2.4s"></div>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 80px; height: 100%">
+        
+          <div class="pop" style="animation-delay: 1s">
+            <div class="card-h" style="height: 380px; border-radius: 28px; background: #F4F7FC; color: #0A1A3A; padding: 48px; display: flex; flex-direction: column; gap: 24px; box-shadow: 0 30px 70px rgba(0,0,0,.4)">
+              <div class="float" style="width: 96px; height: 96px; border-radius: 24px; background: rgba(229,37,46,.12); display: flex; align-items: center; justify-content: center">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#E5252E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h4"></path></svg>
+              </div>
+              <span style="font-family: 'Space Grotesk', Inter; font-size: 64px; font-weight: 700; color: #E5252E; line-height: 1">01</span>
+              <span style="font-size: 44px; font-weight: 800">Diagnóstico</span>
+            </div>
+          </div>
+        
+          <div class="pop" style="animation-delay: 1.8s">
+            <div class="card-h" style="height: 380px; border-radius: 28px; background: #F4F7FC; color: #0A1A3A; padding: 48px; display: flex; flex-direction: column; gap: 24px; box-shadow: 0 30px 70px rgba(0,0,0,.4)">
+              <div class="float" style="width: 96px; height: 96px; border-radius: 24px; background: rgba(229,37,46,.12); display: flex; align-items: center; justify-content: center">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#E5252E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+              </div>
+              <span style="font-family: 'Space Grotesk', Inter; font-size: 64px; font-weight: 700; color: #E5252E; line-height: 1">02</span>
+              <span style="font-size: 44px; font-weight: 800">Implementación</span>
+            </div>
+          </div>
+        
+          <div class="pop" style="animation-delay: 2.6s">
+            <div class="card-h" style="height: 380px; border-radius: 28px; background: #F4F7FC; color: #0A1A3A; padding: 48px; display: flex; flex-direction: column; gap: 24px; box-shadow: 0 30px 70px rgba(0,0,0,.4)">
+              <div class="float" style="width: 96px; height: 96px; border-radius: 24px; background: rgba(229,37,46,.12); display: flex; align-items: center; justify-content: center">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#E5252E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg>
+              </div>
+              <span style="font-family: 'Space Grotesk', Inter; font-size: 64px; font-weight: 700; color: #E5252E; line-height: 1">03</span>
+              <span style="font-size: 44px; font-weight: 800">Seguimiento</span>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 13 · PLANES ================= -->
+  <section class="sl" data-i="12" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; right: 140px; top: 190px; display: flex; flex-direction: column; align-items: center; gap: 30px">
+      <h2 style="margin: 0; font-size: 88px; font-weight: 800; letter-spacing: -2px">
+        <span class="mask"><span style="animation-delay: .5s">Un plan para cada <span style="color: #FF3B44">etapa</span> de su empresa</span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .8s"></div>
+    </div>
+    <div style="position: absolute; left: 240px; right: 240px; top: 430px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; align-items: center">
+      <div class="flip" style="animation-delay: .9s">
+        <div class="card-h" style="height: 480px; border-radius: 28px; background: rgba(244,247,252,.96); color: #0A1A3A; padding: 54px; display: flex; flex-direction: column; justify-content: space-between">
+          <span style="font-size: 50px; font-weight: 800">Básico</span>
+          <span style="font-family: 'Space Grotesk', Inter; font-size: 96px; font-weight: 700; color: #E5252E">[$]</span>
+        </div>
+      </div>
+      <div class="flip" style="animation-delay: 1.1s">
+        <div class="ring" style="border-radius: 32px; padding: 4px">
+          <div class="shine" style="height: 560px; border-radius: 28px; background: #0B1A36; padding: 54px; display: flex; flex-direction: column; justify-content: space-between">
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <span class="pulse" style="align-self: flex-start; font-size: 18px; letter-spacing: 4px; font-weight: 800; color: #fff; background: #E5252E; padding: 10px 18px; border-radius: 30px">RECOMENDADO</span>
+              <span style="font-size: 56px; font-weight: 800">Avanzado</span>
+            </div>
+            <span style="font-family: 'Space Grotesk', Inter; font-size: 110px; font-weight: 700; color: #FF3B44">[$]</span>
+          </div>
+        </div>
+      </div>
+      <div class="flip" style="animation-delay: 1.3s">
+        <div class="card-h" style="height: 480px; border-radius: 28px; background: rgba(244,247,252,.96); color: #0A1A3A; padding: 54px; display: flex; flex-direction: column; justify-content: space-between">
+          <span style="font-size: 50px; font-weight: 800">Estratégico</span>
+          <span style="font-family: 'Space Grotesk', Inter; font-size: 96px; font-weight: 700; color: #E5252E">[$]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 14 · CLIENTES ================= -->
+  <section class="sl" data-i="13" hidden>
+  <div class="slide">
+    <div style="position: absolute; left: 140px; top: 190px; display: flex; flex-direction: column; gap: 30px">
+      <h2 style="margin: 0; font-size: 88px; line-height: 1.08; font-weight: 800; letter-spacing: -2px">
+        <span class="mask"><span style="animation-delay: .5s">Empresas que ya trabajan</span></span><br>
+        <span class="mask"><span style="animation-delay: .7s">con <span style="color: #FF3B44">nosotros</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+    </div>
+    <div class="pop" style="position: absolute; right: 160px; top: 170px; width: 340px; height: 340px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #E5252E; animation-delay: .8s">
+      <span style="font-family: 'Space Grotesk', Inter; font-size: 130px; font-weight: 700; line-height: 1; display: flex"><span class="count c30"></span>+</span>
+      <span style="font-size: 24px; font-weight: 600; text-align: center; line-height: 1.3">clientes confían<br>en Certiva</span>
+    </div>
+    <div class="rise" style="position: absolute; left: 0; right: 0; top: 590px; display: flex; flex-direction: column; gap: 28px; animation-delay: 1.1s">
+      <div style="overflow: hidden">
+        <div class="marquee">
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/remax.png" alt="RE/MAX" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/corpora.png" alt="Córpora Fruit" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/dperp.png" alt="DPERP" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/cooke.png" alt="Cooke Chile" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/bau.png" alt="BAU Madera" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/chocolada.png" alt="Chocolada" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/tulipan.png" alt="El Tulipán hotel de mascotas" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img logo-dark-hover" src="assets/interexpo.png" alt="Interexpo" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/policare.png" alt="Policare Leng SpA" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/andimarket.png" alt="Andimarket" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/perfectclima.png" alt="Perfect Clima" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/c49.png" alt="C49 Seguridad Privada" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/remax.png" alt="RE/MAX" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/corpora.png" alt="Córpora Fruit" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/dperp.png" alt="DPERP" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/cooke.png" alt="Cooke Chile" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/bau.png" alt="BAU Madera" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/chocolada.png" alt="Chocolada" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/tulipan.png" alt="El Tulipán hotel de mascotas" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img logo-dark-hover" src="assets/interexpo.png" alt="Interexpo" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/policare.png" alt="Policare Leng SpA" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/andimarket.png" alt="Andimarket" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/perfectclima.png" alt="Perfect Clima" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/c49.png" alt="C49 Seguridad Privada" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+        </div>
+      </div>
+      <div style="overflow: hidden">
+        <div class="marquee rev">
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/c49.png" alt="C49 Seguridad Privada" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/perfectclima.png" alt="Perfect Clima" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/andimarket.png" alt="Andimarket" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/policare.png" alt="Policare Leng SpA" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img logo-dark-hover" src="assets/interexpo.png" alt="Interexpo" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/tulipan.png" alt="El Tulipán hotel de mascotas" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/chocolada.png" alt="Chocolada" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/bau.png" alt="BAU Madera" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/cooke.png" alt="Cooke Chile" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/dperp.png" alt="DPERP" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/corpora.png" alt="Córpora Fruit" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/remax.png" alt="RE/MAX" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/c49.png" alt="C49 Seguridad Privada" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/perfectclima.png" alt="Perfect Clima" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/andimarket.png" alt="Andimarket" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/policare.png" alt="Policare Leng SpA" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img logo-dark-hover" src="assets/interexpo.png" alt="Interexpo" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/tulipan.png" alt="El Tulipán hotel de mascotas" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/chocolada.png" alt="Chocolada" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/bau.png" alt="BAU Madera" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/cooke.png" alt="Cooke Chile" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/dperp.png" alt="DPERP" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/corpora.png" alt="Córpora Fruit" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+            <div class="logo-card" style="width: 300px; height: 160px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; padding: 26px"><img class="logo-img " src="assets/remax.png" alt="RE/MAX" style="max-width: 100%; max-height: 104px; object-fit: contain; display: block"></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= SLIDE 15 · CONTACTO ================= -->
+  <section class="sl" data-i="14" hidden>
+  <div class="slide">
+    <div class="fromR" style="position: absolute; right: 0; top: 0; width: 900px; height: 1080px; overflow: hidden; animation-delay: .3s">
+      <img class="kenburns" src="assets/santiago.jpg" alt="Santiago de Chile al atardecer, con la cordillera nevada" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #07122A 0%, rgba(7,18,42,.55) 22%, rgba(7,18,42,0) 50%)"></div>
+      <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(0deg, rgba(7,18,42,.85), rgba(7,18,42,0))"></div>
+    </div>
+    <div style="position: absolute; left: 140px; top: 200px; width: 860px; display: flex; flex-direction: column; gap: 36px">
+      <h2 style="margin: 0; font-size: 88px; line-height: 1.04; font-weight: 800; letter-spacing: -2.5px; white-space: nowrap">
+        <span class="mask"><span style="animation-delay: .5s">Conversemos</span></span><br>
+        <span class="mask"><span style="animation-delay: .7s">sobre sus <span style="color: #FF3B44">procesos</span></span></span>
+      </h2>
+      <div class="line-grow" style="width: 110px; height: 8px; background: #E5252E; animation-delay: .9s"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px 64px">
+        <div class="rise" style="display: flex; flex-direction: column; gap: 8px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.1s">
+          <span style="font-size: 32px; font-weight: 700">Roberto Venegas</span>
+          <span style="font-size: 24px; color: #C9D5EA">rvenegas@certiva.cl</span>
+          <span style="font-size: 24px; color: #C9D5EA">+56 9 9443 3107</span>
+        </div>
+        <div class="rise" style="display: flex; flex-direction: column; gap: 8px; padding-left: 22px; border-left: 4px solid #E5252E; animation-delay: 1.25s">
+          <span style="font-size: 32px; font-weight: 700">Sergio Sepúlveda</span>
+          <span style="font-size: 24px; color: #C9D5EA">ssepulveda@certiva.cl</span>
+          <span style="font-size: 24px; color: #C9D5EA">+56 9 9299 1651</span>
+        </div>
+      </div>
+      <a class="cta shine rise" href="https://wa.me/56994433107?text=Hola%20Roberto%2C%20vi%20la%20presentaci%C3%B3n%20de%20Certiva%20y%20me%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n." target="_blank" rel="noopener" aria-label="Agendar una reunión por WhatsApp" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 18px; padding: 28px 48px; border-radius: 14px; background: #E5252E; color: #FFFFFF; font-size: 32px; font-weight: 700; text-decoration: none; animation-delay: 1.3s">Agendar una reunión
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.6z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.9z" fill="#fff" stroke="none"></path></svg>
+      </a>
+      <p class="rise" style="margin: 30px 0 0; font-size: 22px; line-height: 1.5; color: #A9B8D6; max-width: 760px; animation-delay: 1.6s">Certiva (Management &amp; Outsourcing) · Servicios de administración, contabilidad, finanzas y tributación para empresas en Chile</p>
+    </div>
+  </div>
+  </section>
+
+  <!-- ===== bottom navigation ===== -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,.08); z-index: 6">
+    <div style="height: 100%; background: #E5252E; transition: width .8s cubic-bezier(.7,0,.2,1); width: 8.33%" id="prog"></div>
+  </div>
+  <div style="position: absolute; left: 140px; right: 140px; bottom: 40px; display: flex; align-items: center; justify-content: space-between; z-index: 6">
+    <div style="display: flex; align-items: center; gap: 12px">
+      
+        <button class="dot" data-go="0" aria-label="Ir a la diapositiva 1" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 48px; background: #E5252E"></button>
+      
+        <button class="dot" data-go="1" aria-label="Ir a la diapositiva 2" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="2" aria-label="Ir a la diapositiva 3" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="3" aria-label="Ir a la diapositiva 4" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="4" aria-label="Ir a la diapositiva 5" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="5" aria-label="Ir a la diapositiva 6" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="6" aria-label="Ir a la diapositiva 7" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="7" aria-label="Ir a la diapositiva 8" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="8" aria-label="Ir a la diapositiva 9" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="9" aria-label="Ir a la diapositiva 10" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="10" aria-label="Ir a la diapositiva 11" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="11" aria-label="Ir a la diapositiva 12" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="12" aria-label="Ir a la diapositiva 13" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="13" aria-label="Ir a la diapositiva 14" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+        <button class="dot" data-go="14" aria-label="Ir a la diapositiva 15" style="height: 12px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; width: 12px; background: rgba(255,255,255,.3)"></button>
+      
+    </div>
+    <div style="display: flex; gap: 16px">
+      <button class="navbtn" id="prev" aria-label="Diapositiva anterior" style="width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </button>
+      <button class="navbtn" id="next" aria-label="Diapositiva siguiente" style="width: 64px; height: 64px; border-radius: 50%; border: 1px solid #E5252E; background: rgba(229,37,46,.25); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</div></div>
+<script>
+(function(){
+  var N = 15, cur = 0;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.sl'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('[data-go]'));
+  var num = document.getElementById('num'), prog = document.getElementById('prog');
+  var fit = document.getElementById('fit');
+  function scale(){ var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080); fit.style.transform = 'scale(' + s + ')'; }
+  window.addEventListener('resize', scale); scale();
+  function show(i, fromHash){
+    cur = (i + N) % N;
+    slides.forEach(function(s){
+      var on = +s.getAttribute('data-i') === cur;
+      s.hidden = !on;
+      s.querySelectorAll('video').forEach(function(v){
+        if (on) { v.muted = true; try { v.currentTime = 0; } catch(e){} var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+        else v.pause();
+      });
+    });
+    dots.forEach(function(d, k){
+      d.style.width = k === cur ? '48px' : '12px';
+      d.style.background = k === cur ? '#E5252E' : 'rgba(255,255,255,.3)';
+      if (k === cur) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+    });
+    num.textContent = String(cur + 1).padStart(2, '0');
+    prog.style.width = ((cur + 1) / N * 100).toFixed(2) + '%';
+    if (!fromHash) { try { history.replaceState(null, '', '#s' + (cur + 1)); } catch(e){} }
+  }
+  function fromHash(){ var m = /^#s(\d{1,2})$/.exec(location.hash); if (m) { var n = +m[1]; if (n >= 1 && n <= N && n - 1 !== cur) show(n - 1, true); } }
+  document.getElementById('next').addEventListener('click', function(){ show(cur + 1); });
+  document.getElementById('prev').addEventListener('click', function(){ show(cur - 1); });
+  dots.forEach(function(d){ d.addEventListener('click', function(){ show(+d.getAttribute('data-go')); }); });
+  document.addEventListener('keydown', function(e){
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(N - 1);
+  });
+  var tx = null;
+  document.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function(e){ if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+  document.getElementById('fs').addEventListener('click', function(){
+    try { if (document.fullscreenElement) document.exitFullscreen(); else { var r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(function(){}); } } catch(e){}
+  });
+  window.addEventListener('hashchange', fromHash);
+  show(0, true); fromHash();
+})();
+</script>
+
+</body>
+</html>
